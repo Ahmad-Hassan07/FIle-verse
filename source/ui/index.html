@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OFS - Omni File System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div id="login-screen" class="screen active">
+            <div class="login-box">
+                <div class="logo">
+                    <svg width="60" height="60" viewBox="0 0 60 60">
+                        <circle cx="30" cy="30" r="28" fill="none" stroke="#4a90e2" stroke-width="2"/>
+                        <path d="M 30 10 L 30 30 L 45 30" stroke="#4a90e2" stroke-width="2" fill="none"/>
+                        <circle cx="30" cy="30" r="3" fill="#4a90e2"/>
+                    </svg>
+                </div>
+                <h1>OFS Login</h1>
+                <p class="subtitle">Omni File System</p>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <div id="login-error" class="error-message"></div>
+                <div class="info-box">
+                    <p><strong>Default Credentials:</strong></p>
+                    <p>Username: admin</p>
+                    <p>Password: admin123</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="main-screen" class="screen">
+            <header>
+                <div class="header-left">
+                    <h1>OFS</h1>
+                    <span class="header-subtitle">Omni File System</span>
+                </div>
+                <div class="header-right">
+                    <span id="user-info" class="user-info"></span>
+                    <button id="stats-btn" class="btn btn-secondary">Statistics</button>
+                    <button id="logout-btn" class="btn btn-danger">Logout</button>
+                </div>
+            </header>
+
+            <div class="main-content">
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <h3>Navigation</h3>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <button class="nav-item active" data-view="files">
+                            <svg width="20" height="20" viewBox="0 0 20 20">
+                                <path d="M4 2h8l4 4v10a2 2 0 01-2 2H4a2 2 0 01-2-2V4a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Files
+                        </button>
+                        <button class="nav-item" data-view="users" id="users-nav">
+                            <svg width="20" height="20" viewBox="0 0 20 20">
+                                <circle cx="10" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <path d="M3 19c0-4 3-6 7-6s7 2 7 6" fill="none" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Users
+                        </button>
+                    </nav>
+                </aside>
+
+                <main class="content-area">
+                    <div id="files-view" class="view active">
+                        <div class="view-header">
+                            <div class="breadcrumb">
+                                <span class="breadcrumb-item" data-path="/">/</span>
+                            </div>
+                            <div class="actions">
+                                <button id="create-file-btn" class="btn btn-primary">
+                                    <svg width="16" height="16" viewBox="0 0 16 16">
+                                        <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    New File
+                                </button>
+                                <button id="create-dir-btn" class="btn btn-primary">
+                                    <svg width="16" height="16" viewBox="0 0 16 16">
+                                        <path d="M2 4h5l2 2h5v8H2z" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    New Folder
+                                </button>
+                                <button id="refresh-btn" class="btn btn-secondary">
+                                    <svg width="16" height="16" viewBox="0 0 16 16">
+                                        <path d="M14 8A6 6 0 104 3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M4 1v3h3" fill="currentColor"/>
+                                    </svg>
+                                    Refresh
+                                </button>
+                            </div>
+                        </div>
+                        <div class="file-list" id="file-list">
+                            <div class="loading">Loading files...</div>
+                        </div>
+                    </div>
+
+                    <div id="users-view" class="view">
+                        <div class="view-header">
+                            <h2>User Management</h2>
+                            <button id="create-user-btn" class="btn btn-primary">
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                Create User
+                            </button>
+                        </div>
+                        <div class="user-list" id="user-list">
+                            <div class="loading">Loading users...</div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
